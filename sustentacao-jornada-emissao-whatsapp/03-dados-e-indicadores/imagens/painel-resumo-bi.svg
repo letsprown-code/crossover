@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Painel de Indicadores — Sustentação da Jornada WhatsApp (Nov/2026)</title>
+  <desc id="desc">Resumo de 30 incidentes: SLA Compliance 80,00%, MTTR 2,61h, 6 pedidos no limbo pós-emissão em 18/11 e recuperação comprovada em 23/11.</desc>
+  <rect width="960" height="540" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="58" rx="14" fill="#0f172a"/>
+  <rect x="0" y="40" width="960" height="18" fill="#0f172a"/>
+  <text x="24" y="27" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Painel Executivo &amp; Operacional — Sustentação WhatsApp (Pós-Compra Aéreo)</text>
+  <text x="24" y="46" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Fonte: base-incidentes-emissao.csv (30 chamados simulados · Nov/2026) · Estilo Edward Tufte (comparação direta contra meta)</text>
+  <rect x="24" y="74" width="214" height="86" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="74" width="6" height="86" rx="3" fill="#1e293b"/>
+  <text x="42" y="96" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">TOTAL DE INCIDENTES</text>
+  <text x="42" y="128" fill="#1e293b" font-family="system-ui, sans-serif" font-size="26" font-weight="800">30</text>
+  <text x="42" y="148" fill="#475569" font-family="system-ui, sans-serif" font-size="12">INC-2026-001 a 030</text>
+  <rect x="254" y="74" width="214" height="86" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  <rect x="254" y="74" width="6" height="86" rx="3" fill="#b91c1c"/>
+  <text x="272" y="96" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">COMPLIANCE DE SLA</text>
+  <text x="272" y="128" fill="#b91c1c" font-family="system-ui, sans-serif" font-size="26" font-weight="800">80,00%</text>
+  <text x="272" y="148" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Meta >= 95% (24 Sim / 6 Nao)</text>
+  <rect x="484" y="74" width="214" height="86" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="484" y="74" width="6" height="86" rx="3" fill="#1d4ed8"/>
+  <text x="502" y="96" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MTTR GERAL (RESOLUÇÃO)</text>
+  <text x="502" y="128" fill="#1d4ed8" font-family="system-ui, sans-serif" font-size="26" font-weight="800">2,61 h</text>
+  <text x="502" y="148" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Média: 156,5 minutos</text>
+  <rect x="714" y="74" width="214" height="86" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+  <rect x="714" y="74" width="6" height="86" rx="3" fill="#b45309"/>
+  <text x="732" y="96" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">LIMBO PÓS-EMISSÃO (401)</text>
+  <text x="732" y="128" fill="#b45309" font-family="system-ui, sans-serif" font-size="26" font-weight="800">6 pedidos</text>
+  <text x="732" y="148" fill="#475569" font-family="system-ui, sans-serif" font-size="12">De 9 Nao_Disparado totais</text>
+  <rect x="24" y="176" width="450" height="172" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="40" y="200" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Cumprimento de SLA e MTTR por Severidade (Janela de Voo)</text>
+  <line x1="342" y1="212" x2="342" y2="332" stroke="#0f172a" stroke-dasharray="3,3" stroke-width="1"/>
+  <text x="346" y="220" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Meta 95%</text>
+  <text x="40" y="241" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P1 (<=6h)</text>
+  <rect x="152" y="228" width="200" height="16" rx="4" fill="#f1f5f9"/>
+  <rect x="152" y="228" width="125" height="16" rx="4" fill="#dc2626"/>
+  <text x="362" y="241" fill="#334155" font-family="system-ui, sans-serif" font-size="12">62,5% · MTTR 0,95h</text>
+  <text x="40" y="269" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P2 (7-24h)</text>
+  <rect x="152" y="256" width="200" height="16" rx="4" fill="#f1f5f9"/>
+  <rect x="152" y="256" width="177" height="16" rx="4" fill="#2563eb"/>
+  <text x="362" y="269" fill="#334155" font-family="system-ui, sans-serif" font-size="12">88,9% · MTTR 1,74h</text>
+  <text x="40" y="297" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P3 (25-72h)</text>
+  <rect x="152" y="284" width="200" height="16" rx="4" fill="#f1f5f9"/>
+  <rect x="152" y="284" width="171" height="16" rx="4" fill="#2563eb"/>
+  <text x="362" y="297" fill="#334155" font-family="system-ui, sans-serif" font-size="12">85,7% · MTTR 3,08h</text>
+  <text x="40" y="325" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P4 (>72h)</text>
+  <rect x="152" y="312" width="200" height="16" rx="4" fill="#f1f5f9"/>
+  <rect x="152" y="312" width="166" height="16" rx="4" fill="#2563eb"/>
+  <text x="362" y="325" fill="#334155" font-family="system-ui, sans-serif" font-size="12">83,3% · MTTR 5,58h</text>
+  <rect x="490" y="176" width="446" height="172" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="506" y="200" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Ranking por Código Técnico (codigo_erro_api)</text>
+  <text x="506" y="232" fill="#1e293b" font-family="monospace" font-size="11.5">NONE (Fila / Pagamento)</text>
+  <rect x="692" y="220" width="131" height="14" rx="3" fill="#475569"/>
+  <text x="829" y="232" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">7 (23,3%)</text>
+  <text x="506" y="256" fill="#1e293b" font-family="monospace" font-size="11.5">WEBHOOK_401 (Limbo)</text>
+  <rect x="692" y="244" width="131" height="14" rx="3" fill="#dc2626"/>
+  <text x="829" y="256" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">7 (23,3%)</text>
+  <text x="506" y="280" fill="#1e293b" font-family="monospace" font-size="11.5">HTTP_504_TIMEOUT</text>
+  <rect x="692" y="268" width="112" height="14" rx="3" fill="#d97706"/>
+  <text x="810" y="280" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">6 (20,0%)</text>
+  <text x="506" y="304" fill="#1e293b" font-family="monospace" font-size="11.5">WPP_131026 (Failed)</text>
+  <rect x="692" y="292" width="112" height="14" rx="3" fill="#475569"/>
+  <text x="810" y="304" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">6 (20,0%)</text>
+  <text x="506" y="328" fill="#1e293b" font-family="monospace" font-size="11.5">ERR_CIA_AEREA_TARIFA</text>
+  <rect x="692" y="316" width="75" height="14" rx="3" fill="#d97706"/>
+  <text x="773" y="328" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4 (13,3%)</text>
+  <rect x="24" y="362" width="912" height="158" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="40" y="386" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Linha do Tempo de Incidentes em Novembro/2026 (Marcação de Eventos Operacionais)</text>
+  <rect x="680" y="374" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="697" y="384" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Dentro do SLA</text>
+  <rect x="800" y="374" width="12" height="12" rx="2" fill="#dc2626"/>
+  <text x="817" y="384" fill="#334155" font-family="system-ui, sans-serif" font-size="12">SLA Estourado</text>
+  <line x1="40" y1="484" x2="916" y2="484" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="48" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="58" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="58" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">02</text>
+  <rect x="84" y="458" width="20" height="26" rx="2" fill="#2563eb"/>
+  <text x="94" y="454" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
+  <text x="94" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">03</text>
+  <rect x="121" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="131" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="131" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">04</text>
+  <rect x="158" y="471" width="20" height="13" rx="2" fill="#dc2626"/>
+  <text x="168" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="168" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">05</text>
+  <rect x="195" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="205" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="205" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">06</text>
+  <rect x="232" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="242" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="242" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">07</text>
+  <rect x="269" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="279" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="279" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">08</text>
+  <rect x="306" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="316" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="316" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">09</text>
+  <rect x="343" y="471" width="20" height="13" rx="2" fill="#dc2626"/>
+  <text x="353" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="353" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">10</text>
+  <rect x="380" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="390" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="390" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">11</text>
+  <rect x="417" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="427" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="427" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">12</text>
+  <rect x="454" y="471" width="20" height="13" rx="2" fill="#dc2626"/>
+  <text x="464" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="464" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">13</text>
+  <rect x="491" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="501" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="501" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">14</text>
+  <rect x="528" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="538" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="538" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">15</text>
+  <rect x="565" y="432" width="20" height="52" rx="2" fill="#2563eb"/>
+  <rect x="565" y="406" width="20" height="26" rx="2" fill="#dc2626"/>
+  <text x="575" y="402" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">6</text>
+  <text x="575" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">18</text>
+  <text x="575" y="399" text-anchor="middle" fill="#b91c1c" font-family="system-ui, sans-serif" font-size="11" font-weight="700">18/11 (simulado): Token 401 vencido (6 no Limbo)</text>
+  <rect x="602" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="612" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="612" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">19</text>
+  <rect x="639" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="649" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="649" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">20</text>
+  <rect x="676" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="686" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="686" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">21</text>
+  <rect x="713" y="471" width="20" height="13" rx="2" fill="#dc2626"/>
+  <text x="723" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="723" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">22</text>
+  <rect x="750" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="760" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="760" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">23</text>
+  <text x="760" y="446" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="11" font-weight="700">23/11: Pós-RCA (42m OK)</text>
+  <rect x="787" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="797" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="797" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">24</text>
+  <rect x="824" y="471" width="20" height="13" rx="2" fill="#2563eb"/>
+  <text x="834" y="467" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1</text>
+  <text x="834" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">25</text>
+  <rect x="861" y="458" width="20" height="26" rx="2" fill="#2563eb"/>
+  <text x="871" y="454" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
+  <text x="871" y="502" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="11">26</text>
+  <text x="480" y="515" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Dia de Novembro/2026</text>
+</svg>

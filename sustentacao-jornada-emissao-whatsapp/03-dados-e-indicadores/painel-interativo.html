@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Interativo — Sustentação Jornada WhatsApp</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+      --muted: #64748b; --primary: #1d4ed8; --danger: #dc2626; --ok: #059669; --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+    header { background: #0f172a; color: #f8fafc; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 4px 0 0; color: #94a3b8; font-size: 12px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px 36px; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; background: var(--card); padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .filters label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .filters select, .filters button { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; background: #fff; cursor: pointer; }
+    .filters button { background: #f1f5f9; font-weight: 600; align-self: end; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 10px; padding: 14px 16px; }
+    .kpi.danger { border-left-color: var(--danger); }
+    .kpi.warn { border-left-color: var(--warn); }
+    .kpi.ok { border-left-color: var(--ok); }
+    .kpi .lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 26px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .panel h2 { margin: 0 0 12px; font-size: 14px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 115px; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 12px; }
+    .bar-track { background: #f1f5f9; height: 14px; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-p1, .b-nao { background: #fee2e2; color: #991b1b; }
+    .b-p2 { background: #fef3c7; color: #92400e; }
+    .b-p3 { background: #dbeafe; color: #1e40af; }
+    .b-p4, .b-sim { background: #d1fae5; color: #065f46; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Painel Interativo — Sustentação da Jornada de Emissão via WhatsApp</h1>
+      <p>Espelho dinâmico de <code>base-incidentes-emissao.csv</code> (30 registros simulados · Nov/2026) · Alternativa leve ao Power BI Desktop</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="filters">
+      <div><label for="f-sev">Severidade</label><select id="f-sev" onchange="render()"><option value="">Todas (P1 a P4)</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></div>
+      <div><label for="f-etapa">Etapa da Falha</label><select id="f-etapa" onchange="render()"><option value="">Todas as etapas</option><option>Pagamento</option><option>Fila_Emissao</option><option>Retorno_API</option><option>Disparo_WhatsApp</option></select></div>
+      <div><label for="f-erro">Código de Erro API</label><select id="f-erro" onchange="render()"><option value="">Todos os códigos</option><option>WEBHOOK_401_UNAUTHORIZED</option><option>HTTP_504_TIMEOUT</option><option>WPP_131026_UNDELIVERABLE</option><option>ERR_CIA_AEREA_TARIFA</option><option>NONE</option></select></div>
+      <div><label for="f-time">Time Responsável</label><select id="f-time" onchange="render()"><option value="">Todos os times</option><option>Motor_Emissao</option><option>Integracoes_API</option><option>Sustentacao_N1</option><option>Atendimento_Humano</option></select></div>
+      <div><label>&nbsp;</label><button onclick="resetFilters()">Limpar filtros</button></div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <div class="panel"><h2>Compliance de SLA por Severidade (Meta >= 95%)</h2><div id="chart-sev"></div></div>
+      <div class="panel"><h2>Volume por Código de Erro (codigo_erro_api)</h2><div id="chart-err"></div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Fila Operacional de Chamados (ordenada por menor janela até o embarque)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Chamado</th><th>Pedido</th><th>Abertura</th><th>Voo em</th><th>Sev.</th><th>Etapa</th><th>Código Erro</th><th>WhatsApp</th><th>Time</th><th>Duração</th><th>SLA</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [{"id_chamado": "INC-2026-001", "id_pedido": "PED-98412", "data_abertura": "2026-11-02 08:15:00", "dia": "02/11", "data_iso": "2026-11-02", "data_resolucao": "2026-11-02 08:55:00", "duracao_min": 40.0, "horas_ate_embarque": 4, "severidade": "P1", "etapa_falha": "Retorno_API", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-002", "id_pedido": "PED-98419", "data_abertura": "2026-11-03 10:20:00", "dia": "03/11", "data_iso": "2026-11-03", "data_resolucao": "2026-11-03 11:50:00", "duracao_min": 90.0, "horas_ate_embarque": 18, "severidade": "P2", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-003", "id_pedido": "PED-98425", "data_abertura": "2026-11-03 14:10:00", "dia": "03/11", "data_iso": "2026-11-03", "data_resolucao": "2026-11-03 17:30:00", "duracao_min": 200.0, "horas_ate_embarque": 48, "severidade": "P3", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "NONE", "status_whatsapp": "Delivered", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-004", "id_pedido": "PED-98431", "data_abertura": "2026-11-04 09:05:00", "dia": "04/11", "data_iso": "2026-11-04", "data_resolucao": "2026-11-04 14:20:00", "duracao_min": 315.0, "horas_ate_embarque": 120, "severidade": "P4", "etapa_falha": "Pagamento", "codigo_erro_api": "NONE", "status_whatsapp": "Read", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-005", "id_pedido": "PED-98440", "data_abertura": "2026-11-05 07:30:00", "dia": "05/11", "data_iso": "2026-11-05", "data_resolucao": "2026-11-05 08:45:00", "duracao_min": 75.0, "horas_ate_embarque": 5, "severidade": "P1", "etapa_falha": "Retorno_API", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Motor_Emissao", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-006", "id_pedido": "PED-98448", "data_abertura": "2026-11-06 11:00:00", "dia": "06/11", "data_iso": "2026-11-06", "data_resolucao": "2026-11-06 12:30:00", "duracao_min": 90.0, "horas_ate_embarque": 14, "severidade": "P2", "etapa_falha": "Retorno_API", "codigo_erro_api": "ERR_CIA_AEREA_TARIFA", "status_whatsapp": "Sent", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-007", "id_pedido": "PED-98453", "data_abertura": "2026-11-07 16:40:00", "dia": "07/11", "data_iso": "2026-11-07", "data_resolucao": "2026-11-07 19:10:00", "duracao_min": 150.0, "horas_ate_embarque": 36, "severidade": "P3", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-008", "id_pedido": "PED-98460", "data_abertura": "2026-11-08 13:15:00", "dia": "08/11", "data_iso": "2026-11-08", "data_resolucao": "2026-11-08 19:45:00", "duracao_min": 390.0, "horas_ate_embarque": 96, "severidade": "P4", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "NONE", "status_whatsapp": "Delivered", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-009", "id_pedido": "PED-98467", "data_abertura": "2026-11-09 06:50:00", "dia": "09/11", "data_iso": "2026-11-09", "data_resolucao": "2026-11-09 07:35:00", "duracao_min": 45.0, "horas_ate_embarque": 3, "severidade": "P1", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-010", "id_pedido": "PED-98474", "data_abertura": "2026-11-10 15:00:00", "dia": "10/11", "data_iso": "2026-11-10", "data_resolucao": "2026-11-10 17:40:00", "duracao_min": 160.0, "horas_ate_embarque": 12, "severidade": "P2", "etapa_falha": "Retorno_API", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Motor_Emissao", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-011", "id_pedido": "PED-98482", "data_abertura": "2026-11-11 10:10:00", "dia": "11/11", "data_iso": "2026-11-11", "data_resolucao": "2026-11-11 12:55:00", "duracao_min": 165.0, "horas_ate_embarque": 60, "severidade": "P3", "etapa_falha": "Pagamento", "codigo_erro_api": "NONE", "status_whatsapp": "Delivered", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-012", "id_pedido": "PED-98489", "data_abertura": "2026-11-12 09:30:00", "dia": "12/11", "data_iso": "2026-11-12", "data_resolucao": "2026-11-12 11:10:00", "duracao_min": 100.0, "horas_ate_embarque": 20, "severidade": "P2", "etapa_falha": "Retorno_API", "codigo_erro_api": "ERR_CIA_AEREA_TARIFA", "status_whatsapp": "Read", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-013", "id_pedido": "PED-98495", "data_abertura": "2026-11-13 18:20:00", "dia": "13/11", "data_iso": "2026-11-13", "data_resolucao": "2026-11-13 23:10:00", "duracao_min": 290.0, "horas_ate_embarque": 52, "severidade": "P3", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Sent", "time_responsavel": "Motor_Emissao", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-014", "id_pedido": "PED-98501", "data_abertura": "2026-11-14 08:00:00", "dia": "14/11", "data_iso": "2026-11-14", "data_resolucao": "2026-11-14 13:30:00", "duracao_min": 330.0, "horas_ate_embarque": 144, "severidade": "P4", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-015", "id_pedido": "PED-98508", "data_abertura": "2026-11-15 21:10:00", "dia": "15/11", "data_iso": "2026-11-15", "data_resolucao": "2026-11-15 21:50:00", "duracao_min": 40.0, "horas_ate_embarque": 2, "severidade": "P1", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "NONE", "status_whatsapp": "Read", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-016", "id_pedido": "PED-98515", "data_abertura": "2026-11-18 08:12:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 09:36:00", "duracao_min": 84.0, "horas_ate_embarque": 4, "severidade": "P1", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-017", "id_pedido": "PED-98518", "data_abertura": "2026-11-18 08:18:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 09:42:00", "duracao_min": 84.0, "horas_ate_embarque": 5, "severidade": "P1", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-018", "id_pedido": "PED-98521", "data_abertura": "2026-11-18 08:25:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 10:10:00", "duracao_min": 105.0, "horas_ate_embarque": 11, "severidade": "P2", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-019", "id_pedido": "PED-98524", "data_abertura": "2026-11-18 08:34:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 10:22:00", "duracao_min": 108.0, "horas_ate_embarque": 16, "severidade": "P2", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-020", "id_pedido": "PED-98529", "data_abertura": "2026-11-18 08:45:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 10:35:00", "duracao_min": 110.0, "horas_ate_embarque": 38, "severidade": "P3", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-021", "id_pedido": "PED-98533", "data_abertura": "2026-11-18 09:02:00", "dia": "18/11", "data_iso": "2026-11-18", "data_resolucao": "2026-11-18 10:44:00", "duracao_min": 102.0, "horas_ate_embarque": 84, "severidade": "P4", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Nao_Disparado", "time_responsavel": "Integracoes_API", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-022", "id_pedido": "PED-98540", "data_abertura": "2026-11-19 11:20:00", "dia": "19/11", "data_iso": "2026-11-19", "data_resolucao": "2026-11-19 12:05:00", "duracao_min": 45.0, "horas_ate_embarque": 6, "severidade": "P1", "etapa_falha": "Retorno_API", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Delivered", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-023", "id_pedido": "PED-98547", "data_abertura": "2026-11-20 14:50:00", "dia": "20/11", "data_iso": "2026-11-20", "data_resolucao": "2026-11-20 16:25:00", "duracao_min": 95.0, "horas_ate_embarque": 19, "severidade": "P2", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-024", "id_pedido": "PED-98552", "data_abertura": "2026-11-21 09:15:00", "dia": "21/11", "data_iso": "2026-11-21", "data_resolucao": "2026-11-21 12:45:00", "duracao_min": 210.0, "horas_ate_embarque": 44, "severidade": "P3", "etapa_falha": "Retorno_API", "codigo_erro_api": "ERR_CIA_AEREA_TARIFA", "status_whatsapp": "Delivered", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-025", "id_pedido": "PED-98559", "data_abertura": "2026-11-22 10:00:00", "dia": "22/11", "data_iso": "2026-11-22", "data_resolucao": "2026-11-22 19:00:00", "duracao_min": 540.0, "horas_ate_embarque": 168, "severidade": "P4", "etapa_falha": "Pagamento", "codigo_erro_api": "NONE", "status_whatsapp": "Sent", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Nao"}, {"id_chamado": "INC-2026-026", "id_pedido": "PED-98564", "data_abertura": "2026-11-23 07:40:00", "dia": "23/11", "data_iso": "2026-11-23", "data_resolucao": "2026-11-23 08:22:00", "duracao_min": 42.0, "horas_ate_embarque": 3, "severidade": "P1", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WEBHOOK_401_UNAUTHORIZED", "status_whatsapp": "Delivered", "time_responsavel": "Integracoes_API", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-027", "id_pedido": "PED-98571", "data_abertura": "2026-11-24 13:30:00", "dia": "24/11", "data_iso": "2026-11-24", "data_resolucao": "2026-11-24 15:10:00", "duracao_min": 100.0, "horas_ate_embarque": 22, "severidade": "P2", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "HTTP_504_TIMEOUT", "status_whatsapp": "Read", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-028", "id_pedido": "PED-98578", "data_abertura": "2026-11-25 15:15:00", "dia": "25/11", "data_iso": "2026-11-25", "data_resolucao": "2026-11-25 18:05:00", "duracao_min": 170.0, "horas_ate_embarque": 65, "severidade": "P3", "etapa_falha": "Retorno_API", "codigo_erro_api": "ERR_CIA_AEREA_TARIFA", "status_whatsapp": "Delivered", "time_responsavel": "Motor_Emissao", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-029", "id_pedido": "PED-98583", "data_abertura": "2026-11-26 09:45:00", "dia": "26/11", "data_iso": "2026-11-26", "data_resolucao": "2026-11-26 11:15:00", "duracao_min": 90.0, "horas_ate_embarque": 15, "severidade": "P2", "etapa_falha": "Disparo_WhatsApp", "codigo_erro_api": "WPP_131026_UNDELIVERABLE", "status_whatsapp": "Failed", "time_responsavel": "Atendimento_Humano", "sla_atingido": "Sim"}, {"id_chamado": "INC-2026-030", "id_pedido": "PED-98590", "data_abertura": "2026-11-26 16:00:00", "dia": "26/11", "data_iso": "2026-11-26", "data_resolucao": "2026-11-26 21:30:00", "duracao_min": 330.0, "horas_ate_embarque": 110, "severidade": "P4", "etapa_falha": "Fila_Emissao", "codigo_erro_api": "NONE", "status_whatsapp": "Read", "time_responsavel": "Sustentacao_N1", "sla_atingido": "Sim"}];
+    function resetFilters() {
+      ['f-sev','f-etapa','f-erro','f-time'].forEach(id => document.getElementById(id).value = '');
+      render();
+    }
+    function render() {
+      const sev = document.getElementById('f-sev').value;
+      const etapa = document.getElementById('f-etapa').value;
+      const erro = document.getElementById('f-erro').value;
+      const time = document.getElementById('f-time').value;
+      const rows = DATA.filter(r =>
+        (!sev || r.severidade === sev) &&
+        (!etapa || r.etapa_falha === etapa) &&
+        (!erro || r.codigo_erro_api === erro) &&
+        (!time || r.time_responsavel === time)
+      ).sort((a,b) => a.horas_ate_embarque - b.horas_ate_embarque);
+
+      const n = rows.length;
+      const sim = rows.filter(r => r.sla_atingido === 'Sim').length;
+      const slaPct = n ? (sim * 100 / n).toFixed(2).replace('.',',') + '%' : '0%';
+      const mttrMin = n ? (rows.reduce((s,r) => s + r.duracao_min, 0) / n) : 0;
+      const mttrH = (mttrMin / 60).toFixed(2).replace('.',',') + ' h';
+      const limbo = rows.filter(r => r.etapa_falha === 'Disparo_WhatsApp' && r.status_whatsapp === 'Nao_Disparado').length;
+      const wppFail = rows.filter(r => r.status_whatsapp === 'Failed' || r.status_whatsapp === 'Nao_Disparado').length;
+
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="lbl">Chamados Filtrados</div><div class="val">${n}</div><div class="sub">Base total: 30 registros</div></div>
+        <div class="kpi ${n && (sim/n)<0.95 ? 'danger' : 'ok'}"><div class="lbl">SLA Compliance</div><div class="val">${slaPct}</div><div class="sub">${sim} dentro · ${n - sim} fora</div></div>
+        <div class="kpi"><div class="lbl">MTTR Médio</div><div class="val">${mttrH}</div><div class="sub">${mttrMin.toFixed(1).replace('.',',')} minutos</div></div>
+        <div class="kpi ${limbo > 0 ? 'warn' : 'ok'}"><div class="lbl">Limbo Pós-Emissão</div><div class="val">${limbo}</div><div class="sub">Falha/Não envio WhatsApp: ${wppFail}</div></div>
+      `;
+
+      const sevs = ['P1','P2','P3','P4'];
+      document.getElementById('chart-sev').innerHTML = sevs.map(s => {
+        const sub = rows.filter(r => r.severidade === s);
+        const pct = sub.length ? (sub.filter(r => r.sla_atingido === 'Sim').length * 100 / sub.length) : 0;
+        const col = pct < 80 ? '#dc2626' : '#2563eb';
+        return `<div class="bar-row"><strong>${s} (${sub.length})</strong><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div><span>${pct.toFixed(1).replace('.',',')}% SLA</span></div>`;
+      }).join('');
+
+      const codes = ['WEBHOOK_401_UNAUTHORIZED','NONE','HTTP_504_TIMEOUT','WPP_131026_UNDELIVERABLE','ERR_CIA_AEREA_TARIFA'];
+      document.getElementById('chart-err').innerHTML = codes.map(c => {
+        const cnt = rows.filter(r => r.codigo_erro_api === c).length;
+        const pct = n ? (cnt * 100 / n) : 0;
+        return `<div class="bar-row"><code style="font-size:11px">${c.replace('_UNAUTHORIZED','').replace('_UNDELIVERABLE','')}</code><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span><strong>${cnt}</strong> (${pct.toFixed(0)}%)</span></div>`;
+      }).join('');
+
+      document.getElementById('tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td><code>${r.id_chamado}</code></td>
+          <td><code>${r.id_pedido}</code></td>
+          <td>${r.data_abertura.slice(5,16)}</td>
+          <td><strong>${r.horas_ate_embarque}h</strong></td>
+          <td><span class="badge b-${r.severidade.toLowerCase()}">${r.severidade}</span></td>
+          <td>${r.etapa_falha}</td>
+          <td><code>${r.codigo_erro_api}</code></td>
+          <td>${r.status_whatsapp}</td>
+          <td>${r.time_responsavel}</td>
+          <td>${r.duracao_min} min</td>
+          <td><span class="badge b-${r.sla_atingido.toLowerCase()}">${r.sla_atingido}</span></td>
+        </tr>
+      `).join('');
+    }
+    render();
+  </script>
+</body>
+</html>

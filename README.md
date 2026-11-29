@@ -1,0 +1,71 @@
+# Crossover · Portfólio de Projetos da Letícia Santana
+
+Este repositório reúne estudos de caso e projetos práticos onde minhas áreas de atuação se cruzam: **Produto e Requisitos**, **Sustentação de Jornadas e QA**, **Dados, SQL e IA** e **Comunicação e Technical Writing** — aplicados a negócios digitais, criatividade e impacto social.
+
+> 📌 **Transparência sobre dados e datas:** todos os estudos de caso deste repositório utilizam **cenários, marcas, datas e bases de dados simulados** para demonstração técnica. Nenhum dado real de empresas, clientes ou pessoas usuárias faz parte deste portfólio.
+
+---
+
+## Como minhas áreas se conectam
+
+```mermaid
+flowchart LR
+  P(["Início: Produto & Requisitos<br/>(Discovery, BDD, Backlog)"]) --> C["Integração Crossover:<br/>Visão Ponta a Ponta"]
+  Q(["Início: QA & Sustentação<br/>(Fluxos críticos, RCA, SLA)"]) --> C
+  D(["Início: Dados, SQL & IA<br/>(T-SQL, Power BI, Automação)"]) --> C
+  T(["Início: Comunicação & TW<br/>(DDLC, Playbooks, UX/HSM)"]) --> C
+  C --> V(["Fim: Jornadas confiáveis,<br/>mensuráveis e acessíveis"])
+```
+
+> 💡 **Nota de estudo:** organizei este repositório no modelo **Docs as Code** (documentação versionada como código). Assim, cada projeto funciona ao mesmo tempo como **portfólio técnico** e como **caderno visual de consulta rápida**.
+
+---
+
+## Projetos neste repositório (`crossover`)
+
+| Projeto | Domínio | O que demonstra na prática | Situação |
+| :--- | :--- | :--- | :--- |
+| [Sustentação da Jornada de Emissão via WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md) | Pós-compra aéreo · WhatsApp Cloud API | Monitoramento proativo, matriz de severidade (`P1`–`P4`) e **SLA** (*Acordo de Nível de Serviço — prazo máximo de atendimento*) por janela de embarque, troubleshooting, **Análise de Causa Raiz (RCA)** com 5 Porquês + 5W2H, T-SQL (SQL Server), Power BI (Star Schema + DAX), QA de homologação e régua de templates **HSM** (*modelo de mensagem oficial aprovado pela Meta*) | ✅ Concluído (4 módulos) |
+
+---
+
+## Ecossistema completo no GitHub (`@letsprown-code`)
+
+Projetos maiores ou diários contínuos de estudo contam com repositórios públicos dedicados:
+
+| Repositório | Foco principal | O que você encontra lá |
+| :--- | :--- | :--- |
+| [SpecGuard — Análise de Requisitos com IA](https://github.com/letsprown-code/specguard) | Arquitetura de IA · Requisitos · LGPD | Sistema especialista em Python + Claude API com JSON Schema/Pydantic que avalia especificações, aponta riscos de negócio e conformidade LGPD e gera cards Jira |
+| [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) | Copilot Studio · RAG · BDD | Agente de IA que responde dúvidas sobre regras de negócio sem inventar informações, revisa critérios de aceite em Dado/Quando/Então e registra pendências no SharePoint via Power Automate |
+| [PO Learning Journal](https://github.com/letsprown-code/po-learning-journal) | Product Management · Technical Writing | Diário bilíngue (PT/EN) de cursos e projetos práticos de Produto (Tera · MBA em Produtos Digitais na Era da IA) e Technical Writing com DDLC (Alura) |
+| [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) | Garantia de Qualidade · Crowdtesting | Diário prático de testes exploratórios, funcionais, segurança de dados (PII), severidade de bugs e relatórios de defeitos (Test IO, uTest Academy e Crowdtest) |
+
+---
+
+## Governança para Agentes de IA
+
+Este repositório é mantido em parceria com agentes de IA sob revisão humana obrigatória:
+
+- [Guia universal para agentes de IA (`AGENTS.md`)](AGENTS.md): regras para Claude, ChatGPT, Google Gemini/Antigravity e Cursor.
+- [Instruções rápidas para Claude (`CLAUDE.md`)](CLAUDE.md): atalhos de leitura, escrita visual e governança do monorepo.
+
+---
+
+## Acessibilidade
+
+Quero que qualquer pessoa consiga ler e consultar este portfólio. Por isso:
+
+- uso linguagem simples, frases curtas em ordem direta e explico siglas na primeira ocorrência;
+- organizo o conteúdo com títulos claros, listas e tabelas com cabeçalho para facilitar o uso com leitores de tela;
+- descrevo fluxos visuais também em tabelas ou texto logo abaixo dos diagramas;
+- nenhuma informação depende apenas de cor ou de ícone;
+- todos os links descrevem exatamente o destino (sem "clique aqui").
+
+Se encontrar qualquer barreira de leitura, abra uma *issue* neste repositório.
+
+---
+
+## Autora
+
+**Letícia Santana**  
+[LinkedIn (linkedin.com/in/letsantana)](https://www.linkedin.com/in/letsantana/) · [GitHub (@letsprown-code)](https://github.com/letsprown-code)
