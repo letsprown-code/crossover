@@ -13,6 +13,8 @@ crossover/
 ├── README.md                                  # Vitrine geral do portfólio multi-tema
 ├── AGENTS.md                                  # Governança universal para qualquer IA (este arquivo)
 ├── CLAUDE.md                                  # Atalho de contexto para sessões no Claude
+├── bytebank-documentacao-caixinhas/          # Case: tipos de documentação (Bytebank fictícia)
+├── bytebank-documentacao-ddlc/               # Case: documentação do zero com DDLC (Bytebank fictícia)
 └── sustentacao-jornada-emissao-whatsapp/      # Case: Sustentação de Jornadas Digitais (WhatsApp)
     ├── AGENTS.md                              # Contrato de dados e regras específicas do case
     ├── README.md                              # Visão executiva e mapa dos 4 módulos
@@ -65,4 +67,4 @@ flowchart LR
 ## 5. Governança de Git e Aprendizado Contínuo
 
 - **Sem commit ou push automático:** agentes preparam e validam os arquivos em rascunho local. Comandos `git commit`, `git push` e abertura/merge de PR só ocorrem após autorização expressa da Letícia, sempre em branch dedicada.
-- **Memória compartilhada entre IAs:** este repositório conversa com o ecossistema da conta `letsprown-code` — especialmente o **Time do Jobs** (`orquestradores/jobs`), o [PO Learning Journal](https://github.com/letsprown-code/po-learning-journal) e o [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) — para que boas práticas de Produto, QA, Dados e Technical Writing evoluam juntas em qualquer ferramenta de IA.
+- **Memória compartilhada entre IAs:** este repositório conversa com o ecossistema da conta `letsprown-code` — especialmente o **Time do Jobs** (`orquestradores/jobs`), o PO Learning Journal (privado) e o [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) — para que boas práticas de Produto, QA, Dados e Technical Writing evoluam juntas em qualquer ferramenta de IA.

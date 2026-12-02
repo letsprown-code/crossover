@@ -26,6 +26,8 @@ flowchart LR
 | Projeto | Domínio | O que demonstra na prática | Situação |
 | :--- | :--- | :--- | :--- |
 | [Sustentação da Jornada de Emissão via WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md) | Pós-compra aéreo · WhatsApp Cloud API | Monitoramento proativo, matriz de severidade (`P1`–`P4`) e **SLA** (*Acordo de Nível de Serviço — prazo máximo de atendimento*) por janela de embarque, troubleshooting, **Análise de Causa Raiz (RCA)** com 5 Porquês + 5W2H, T-SQL (SQL Server), Power BI (Star Schema + DAX), QA de homologação e régua de templates **HSM** (*modelo de mensagem oficial aprovado pela Meta*) | ✅ Concluído (4 módulos) |
+| [Documentações da Bytebank: Caixinhas](bytebank-documentacao-caixinhas/README.md) | Technical Writing · Banco digital fictício | Um arquivo por tipo de documentação: documentação funcional, tutorial, guia *how-to*, FAQ, plano de documentação, *troubleshooting* e *release notes* | ✅ Concluído |
+| [Documentação da Bytebank com DDLC](bytebank-documentacao-ddlc/README.md) | Technical Writing · DDLC | As 6 etapas do **DDLC** (*Documentation Development Life Cycle*): planejamento, estrutura, escrita e revisão, publicação e comunicação, métricas, mais a documentação publicada | ✅ Concluído |
 
 ---
 
@@ -37,7 +39,6 @@ Projetos maiores ou diários contínuos de estudo contam com repositórios públ
 | :--- | :--- | :--- |
 | [SpecGuard — Análise de Requisitos com IA](https://github.com/letsprown-code/specguard) | Arquitetura de IA · Requisitos · LGPD | Sistema especialista em Python + Claude API com JSON Schema/Pydantic que avalia especificações, aponta riscos de negócio e conformidade LGPD e gera cards Jira |
 | [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) | Copilot Studio · RAG · BDD | Agente de IA que responde dúvidas sobre regras de negócio sem inventar informações, revisa critérios de aceite em Dado/Quando/Então e registra pendências no SharePoint via Power Automate |
-| [PO Learning Journal](https://github.com/letsprown-code/po-learning-journal) | Product Management · Technical Writing | Diário bilíngue (PT/EN) de cursos e projetos práticos de Produto (Tera · MBA em Produtos Digitais na Era da IA) e Technical Writing com DDLC (Alura) |
 | [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) | Garantia de Qualidade · Crowdtesting | Diário prático de testes exploratórios, funcionais, segurança de dados (PII), severidade de bugs e relatórios de defeitos (Test IO, uTest Academy e Crowdtest) |
 
 ---

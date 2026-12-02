@@ -47,4 +47,4 @@ Este repositório reúne estudos de caso de portfólio da **Letícia Santana** e
 Os padrões aplicados aqui conversam com o ecossistema da Letícia no GitHub:
 
 - **Orquestração interna:** diretrizes compartilhadas com `letsprown-code/orquestradores/jobs` (detalhadas apenas em `AGENTS.md`).
-- **Diários de estudo:** `po-learning-journal` (Produto + Technical Writing/DDLC) e `qa-learning-journal` (QA e Segurança de Dados).
+- **Diários de estudo:** `po-learning-journal` (Produto + Technical Writing/DDLC, **privado**: não linkar nos documentos públicos) e `qa-learning-journal` (QA e Segurança de Dados). Os projetos práticos desses cursos vivem aqui no `crossover`.
