@@ -28,6 +28,7 @@ flowchart LR
 | [Sustentação da Jornada de Emissão via WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md) | Pós-compra aéreo · WhatsApp Cloud API | Monitoramento proativo, matriz de severidade (`P1`–`P4`) e **SLA** (*Acordo de Nível de Serviço — prazo máximo de atendimento*) por janela de embarque, troubleshooting, **Análise de Causa Raiz (RCA)** com 5 Porquês + 5W2H, T-SQL (SQL Server), Power BI (Star Schema + DAX), QA de homologação e régua de templates **HSM** (*modelo de mensagem oficial aprovado pela Meta*) | ✅ Concluído (4 módulos) |
 | [Documentações da Bytebank: Caixinhas](bytebank-documentacao-caixinhas/README.md) | Technical Writing · Banco digital fictício | Um arquivo por tipo de documentação: documentação funcional, tutorial, guia *how-to*, FAQ, plano de documentação, *troubleshooting* e *release notes* | ✅ Concluído |
 | [Documentação da Bytebank com DDLC](bytebank-documentacao-ddlc/README.md) | Technical Writing · DDLC | As 6 etapas do **DDLC** (*Documentation Development Life Cycle*): planejamento, estrutura, escrita e revisão, publicação e comunicação, métricas, mais a documentação publicada | ✅ Concluído |
+| [ia.post: produzir, aprovar e agendar posts](ia-post/README.md) | Produto SaaS · Instagram e LinkedIn | Regras de negócio com código (`RN-001`), requisitos com **BDD** (*Behavior-Driven Development*, critérios em Dado/Quando/Então), arquitetura C4 no Cloudflare com **ADRs** (*Architecture Decision Records*), design de produto e protótipos navegáveis | 🚧 Em andamento |
 
 ---
 
