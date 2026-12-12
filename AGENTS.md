@@ -15,6 +15,7 @@ crossover/
 ├── CLAUDE.md                                  # Atalho de contexto para sessões no Claude
 ├── bytebank-documentacao-caixinhas/          # Case: tipos de documentação (Bytebank fictícia)
 ├── bytebank-documentacao-ddlc/               # Case: documentação do zero com DDLC (Bytebank fictícia)
+├── ia-post/                                   # Case: sistema para produzir, aprovar e agendar posts (regras, BDD, C4, ADRs)
 └── sustentacao-jornada-emissao-whatsapp/      # Case: Sustentação de Jornadas Digitais (WhatsApp)
     ├── AGENTS.md                              # Contrato de dados e regras específicas do case
     ├── README.md                              # Visão executiva e mapa dos 4 módulos
