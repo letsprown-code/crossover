@@ -29,6 +29,7 @@ flowchart LR
 | [Documentações da Bytebank: Caixinhas](bytebank-documentacao-caixinhas/README.md) | Technical Writing · Banco digital fictício | Um arquivo por tipo de documentação: documentação funcional, tutorial, guia *how-to*, FAQ, plano de documentação, *troubleshooting* e *release notes* | ✅ Concluído |
 | [Documentação da Bytebank com DDLC](bytebank-documentacao-ddlc/README.md) | Technical Writing · DDLC | As 6 etapas do **DDLC** (*Documentation Development Life Cycle*): planejamento, estrutura, escrita e revisão, publicação e comunicação, métricas, mais a documentação publicada | ✅ Concluído |
 | [ia.post: produzir, aprovar e agendar posts](ia-post/README.md) | Produto SaaS · Instagram e LinkedIn | Regras de negócio com código (`RN-001`), requisitos com **BDD** (*Behavior-Driven Development*, critérios em Dado/Quando/Então), arquitetura C4 no Cloudflare com **ADRs** (*Architecture Decision Records*), design de produto e protótipos navegáveis | 🚧 Em andamento |
+| [Do pedido ao card: requisitos para agentes de código](do-pedido-ao-card/README.md) | Turismo · Remarcação de passagem | Conversa com o negócio, regras de negócio com código (`RN-001`), épico quebrado em cards para agente de código com **BDD** e subtarefas, revisão com o SpecGuard, implementação pelo Claude Code e conferência da entrega | 🚧 Em andamento |
 
 ---
 
