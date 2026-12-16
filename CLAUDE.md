@@ -17,7 +17,7 @@ Este repositório reúne estudos de caso de portfólio da **Letícia Santana** e
 | Regra | Como aplicar |
 | :--- | :--- |
 | **Ordem direta** | Escreva frases curtas (`Sujeito + Verbo + Complemento`). Prefira a segunda pessoa ("você") em passos operacionais e explique todas as siglas na 1ª ocorrência (`RCA`, `SLA`, `MTTR`, `HSM`, `DLQ`, `PNR`, `PAX`). |
-| **Visual primeiro** | Use tabelas com cabeçalho e fluxogramas **Mermaid** (`flowchart LR` ou `flowchart TD`) no lugar de parágrafos longos ou diagramas de sequência densos. |
+| **Visual primeiro** | Use tabelas com cabeçalho e fluxogramas **Mermaid** (`flowchart LR` ou `flowchart TD`) no lugar de parágrafos longos ou diagramas de sequência densos. **Exceção:** o mapa de áreas do README da raiz é um SVG gerado por script (veja a seção 4). |
 | **Formas de fluxograma (ISO 5807)** | **Início e Fim:** cápsula/oval `(["Início: ..."])` e `(["Fim: ..."])` (nunca retângulo comum) · **Decisão:** losango `{"Pergunta?"}` · **Ação/Processo:** retângulo `["Verbo + ação"]` · **Banco de Dados:** cilindro `[("SQL Server")]` · **Fila/Subprocesso:** borda dupla `[["Fila / Robô"]]` · **Entrada/Saída de mensagem:** paralelogramo `[/"Envia mensagem no WhatsApp"/]`. |
 | **Diagramas C4** | Identifique explicitamente no título e legenda como **Diagrama C4 Nível 1 (Contexto)** ou **Diagrama C4 Nível 2 (Containers)**, usando `(["👤 Pessoa"])` para atores, `["Sistema"]` para aplicações, `[["Fila"]]` para filas e `[("Banco")]` para bancos de dados. |
 | **Sintaxe Mermaid segura** | Coloque todos os rótulos entre aspas duplas sempre que houver parênteses, dois-pontos, barras ou `<br/>`: `A["Disparo WhatsApp<br/>(HTTP 401)"]`. |
@@ -35,14 +35,30 @@ Este repositório reúne estudos de caso de portfólio da **Letícia Santana** e
 
 ---
 
-## 4. Fluxo Git e Aprovação da Letícia
+## 4. Portfólio sempre em dia (vale para toda atualização)
+
+O README da raiz é a vitrine do portfólio. Toda mudança no `crossover` passa por este checklist **antes** de pedir o "aprovado":
+
+| # | O que conferir | Como |
+| :--- | :--- | :--- |
+| 1 | O projeto novo, renomeado ou concluído está no mapa de áreas | Edite [`docs/diagramas/mapa-areas.json`](docs/diagramas/mapa-areas.json) e rode `python3 docs/diagramas/gerar_mapa.py` |
+| 2 | O mapa, o SVG e o README batem entre si | Rode `python3 docs/diagramas/gerar_mapa.py --checar` (precisa dizer "Mapa de áreas em dia") |
+| 3 | A tabela "Projetos neste repositório" do README tem o projeto, com a situação certa (✅ ou 🚧) | Leitura do README |
+| 4 | A árvore de pastas do `AGENTS.md` mostra a pasta do projeto | Leitura do `AGENTS.md` |
+| 5 | Textos, imagens e links que citam o projeto em outras pastas continuam certos | Busque o nome do projeto no repositório (`grep -rn "nome"`) |
+
+Não edite à mão o trecho entre `<!-- mapa-areas:inicio -->` e `<!-- mapa-areas:fim -->` no README: ele é gerado pelo script.
+
+---
+
+## 5. Fluxo Git e Aprovação da Letícia
 
 - **Aprovação obrigatória:** nenhuma alteração é commitada ou enviada ao GitHub (`git commit`, `git push`, criação de PR) sem o **"aprovado"** explícito da Letícia.
 - **Trabalho em branch:** quando autorizado a versionar, crie branch descritiva (`feat/<projeto>-<escopo>` ou `docs/<projeto>-<ajuste>`) e abra Pull Request para revisão.
 
 ---
 
-## 5. Aprendizado Contínuo e Governança de IA
+## 6. Aprendizado Contínuo e Governança de IA
 
 Os padrões aplicados aqui conversam com o ecossistema da Letícia no GitHub:
 

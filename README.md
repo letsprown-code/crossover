@@ -8,14 +8,24 @@ Este repositório reúne estudos de caso e projetos práticos onde minhas áreas
 
 ## Como minhas áreas se conectam
 
-```mermaid
-flowchart LR
-  P(["Início: Produto & Requisitos<br/>(Discovery, BDD, Backlog)"]) --> C["Integração Crossover:<br/>Visão Ponta a Ponta"]
-  Q(["Início: QA & Sustentação<br/>(Fluxos críticos, RCA, SLA)"]) --> C
-  D(["Início: Dados, SQL & IA<br/>(T-SQL, Power BI, Automação)"]) --> C
-  T(["Início: Comunicação & TW<br/>(DDLC, Playbooks, UX/HSM)"]) --> C
-  C --> V(["Fim: Jornadas confiáveis,<br/>mensuráveis e acessíveis"])
-```
+<!-- mapa-areas:inicio (gerado por docs/diagramas/gerar_mapa.py: edite o mapa-areas.json, não este trecho) -->
+
+![Mapa de conceitos: 4 áreas de atuação se cruzam na visão ponta a ponta, que entrega jornadas confiáveis, mensuráveis e acessíveis. A tabela abaixo descreve o mapa em palavras.](docs/diagramas/mapa-areas.svg)
+
+> **Versão interativa:** a [página do mapa de áreas (`docs/diagramas/index.html`)](docs/diagramas/index.html) tem destaque ao passar o mouse, zoom e download do SVG. No GitHub ela aparece como código: baixe o arquivo e abra no navegador.
+
+**O mapa em palavras:**
+
+| Área | Temas | O que entrega | Projetos que demonstram |
+| :--- | :--- | :--- | :--- |
+| Produto e Requisitos | Discovery · BDD · Backlog | transforma pedido do negócio em requisito pronto para construir | [ia.post](ia-post/README.md), [Do pedido ao card](do-pedido-ao-card/README.md), [SpecGuard](specguard/README.md), [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) |
+| QA e Sustentação | Fluxos críticos · RCA · SLA | mantém a jornada no ar e acha a causa raiz | [Sustentação WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md), [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) |
+| Dados, SQL e IA | T-SQL · Power BI · Automação | mede com SQL e Power BI e põe a IA para trabalhar | [Sustentação WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md), [SpecGuard](specguard/README.md), [Do pedido ao card](do-pedido-ao-card/README.md), [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) |
+| Comunicação e TW | DDLC · Playbooks · UX/HSM | explica o produto para quem usa | [Bytebank: Caixinhas](bytebank-documentacao-caixinhas/README.md), [Bytebank com DDLC](bytebank-documentacao-ddlc/README.md), [Sustentação WhatsApp](sustentacao-jornada-emissao-whatsapp/README.md) |
+
+Todas as áreas se cruzam na **visão ponta a ponta**, que entrega **jornadas confiáveis, mensuráveis e acessíveis**. Hoje são 8 projetos em 4 áreas · 4 concluídos · 2 em andamento.
+
+<!-- mapa-areas:fim -->
 
 > 💡 **Nota de estudo:** organizei este repositório no modelo **Docs as Code** (documentação versionada como código). Assim, cada projeto funciona ao mesmo tempo como **portfólio técnico** e como **caderno visual de consulta rápida**.
 

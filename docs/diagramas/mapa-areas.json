@@ -1,0 +1,119 @@
+{
+  "_leia": "Fonte única do mapa de áreas. Ao criar, renomear ou concluir um projeto, edite este arquivo e rode: python3 docs/diagramas/gerar_mapa.py",
+  "titulo": "Como minhas áreas se conectam",
+  "integracao": {
+    "titulo": "Visão ponta a ponta",
+    "etiqueta": "Integração crossover",
+    "linhas": [
+      "onde as áreas se cruzam em cada estudo de caso"
+    ]
+  },
+  "resultado": {
+    "titulo": "Jornadas confiáveis, mensuráveis e acessíveis",
+    "etiqueta": "Resultado",
+    "verbo": "entrega"
+  },
+  "areas": [
+    {
+      "id": "produto",
+      "titulo": "Produto e Requisitos",
+      "temas": "Discovery · BDD · Backlog",
+      "verbo": [
+        "transforma pedido do negócio",
+        "em requisito pronto para construir"
+      ],
+      "projetos": [
+        "ia-post",
+        "do-pedido-ao-card",
+        "specguard",
+        "assistente-de-requisitos"
+      ]
+    },
+    {
+      "id": "qa",
+      "titulo": "QA e Sustentação",
+      "temas": "Fluxos críticos · RCA · SLA",
+      "verbo": [
+        "mantém a jornada no ar",
+        "e acha a causa raiz"
+      ],
+      "projetos": [
+        "sustentacao-jornada-emissao-whatsapp",
+        "qa-learning-journal"
+      ]
+    },
+    {
+      "id": "dados",
+      "titulo": "Dados, SQL e IA",
+      "temas": "T-SQL · Power BI · Automação",
+      "verbo": [
+        "mede com SQL e Power BI",
+        "e põe a IA para trabalhar"
+      ],
+      "projetos": [
+        "sustentacao-jornada-emissao-whatsapp",
+        "specguard",
+        "do-pedido-ao-card",
+        "assistente-de-requisitos"
+      ]
+    },
+    {
+      "id": "tw",
+      "titulo": "Comunicação e TW",
+      "temas": "DDLC · Playbooks · UX/HSM",
+      "verbo": [
+        "explica o produto",
+        "para quem usa"
+      ],
+      "projetos": [
+        "bytebank-documentacao-caixinhas",
+        "bytebank-documentacao-ddlc",
+        "sustentacao-jornada-emissao-whatsapp"
+      ]
+    }
+  ],
+  "projetos": {
+    "sustentacao-jornada-emissao-whatsapp": {
+      "nome": "Sustentação WhatsApp",
+      "link": "sustentacao-jornada-emissao-whatsapp/README.md",
+      "situacao": "Concluído"
+    },
+    "bytebank-documentacao-caixinhas": {
+      "nome": "Bytebank: Caixinhas",
+      "link": "bytebank-documentacao-caixinhas/README.md",
+      "situacao": "Concluído"
+    },
+    "bytebank-documentacao-ddlc": {
+      "nome": "Bytebank com DDLC",
+      "link": "bytebank-documentacao-ddlc/README.md",
+      "situacao": "Concluído"
+    },
+    "ia-post": {
+      "nome": "ia.post",
+      "link": "ia-post/README.md",
+      "situacao": "Em andamento"
+    },
+    "do-pedido-ao-card": {
+      "nome": "Do pedido ao card",
+      "link": "do-pedido-ao-card/README.md",
+      "situacao": "Em andamento"
+    },
+    "specguard": {
+      "nome": "SpecGuard",
+      "link": "specguard/README.md",
+      "situacao": "Versão pública"
+    },
+    "assistente-de-requisitos": {
+      "nome": "Assistente de Requisitos ↗",
+      "link": "https://github.com/letsprown-code/assistente-de-requisitos",
+      "situacao": "Repositório próprio",
+      "externo": true
+    },
+    "qa-learning-journal": {
+      "nome": "QA Learning Journal ↗",
+      "link": "https://github.com/letsprown-code/qa-learning-journal",
+      "situacao": "Repositório próprio",
+      "externo": true
+    }
+  }
+}

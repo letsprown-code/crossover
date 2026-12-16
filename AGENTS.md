@@ -13,6 +13,7 @@ crossover/
 ├── README.md                                  # Vitrine geral do portfólio multi-tema
 ├── AGENTS.md                                  # Governança universal para qualquer IA (este arquivo)
 ├── CLAUDE.md                                  # Atalho de contexto para sessões no Claude
+├── docs/diagramas/                            # Mapa de áreas do README (JSON + script que gera o SVG)
 ├── bytebank-documentacao-caixinhas/          # Case: tipos de documentação (Bytebank fictícia)
 ├── bytebank-documentacao-ddlc/               # Case: documentação do zero com DDLC (Bytebank fictícia)
 ├── do-pedido-ao-card/                        # Case: do pedido do negócio ao card para agente de código (Viagens Ipê fictícia)
@@ -52,6 +53,7 @@ flowchart LR
 | **Escaneabilidade** | Proibido "textão". Quebre blocos densos em frases curtas, listas numeradas para passos em sequência e tabelas comparativas. |
 | **Linguagem simples** | Use ordem direta (`Sujeito + Verbo + Predicado`), voz ativa, termos cotidianos (ex.: *código localizador* em vez de repetir *PNR*; *expiração da chave de acesso (token)* em vez de jargão dramático) e explique todas as siglas na 1ª ocorrência (`RCA`, `SLA`, `MTTR`, `HSM`, `DLQ`, `PNR`, `PAX`). |
 | **Formas de fluxograma (ISO 5807)** | Em todo `flowchart LR/TD`, use formas correspondentes estritas: **Início/Fim** em cápsula/oval `(["Início: ..."])` e `(["Fim: ..."])` (nunca retângulo comum); **Decisão** em losango `{"Pergunta?"}`; **Ação/Processo** em retângulo `["Verbo + ação"]`; **Banco de Dados** em cilindro `[("SQL Server")]`; **Fila/Subprocesso automatizado** em borda dupla `[["Fila / Robô"]]`; **Entrada/Saída de mensagem** em paralelogramo `[/"Envia mensagem"/]`. Prefira `flowchart` claro em vez de `sequenceDiagram`. |
+| **Mapa de áreas da vitrine** | O diagrama "Como minhas áreas se conectam" do README da raiz é um **mapa de conceitos em SVG**, gerado por `docs/diagramas/gerar_mapa.py` a partir de `docs/diagramas/mapa-areas.json` (fonte única). É a única exceção à regra do Mermaid. Nunca edite à mão o trecho entre os marcadores `mapa-areas`. |
 | **Diagramas C4 e Sintaxe Mermaid** | Nos diagramas arquiteturais C4, identifique no título e na legenda **Diagrama C4 Nível 1 (Contexto)** e **Diagrama C4 Nível 2 (Containers)** (`(["👤 Pessoa"])`, `["Sistema"]`, `[["Fila"]]`, `[("Banco")]`). Proteja sempre os rótulos entre aspas duplas (`id["Texto (Detalhe)"]`). |
 | **Acessibilidade** | Escreva links autoexplicativos (nunca use "clique aqui"), forneça contexto textual para diagramas e nunca transmita status apenas por cor. |
 | **Notas de estudo** | Insira blocos curtos `> 💡 **Nota de estudo:** ...` quando um conceito ajudar a Letícia a revisar rapidamente o porquê técnico da decisão. |
@@ -67,7 +69,19 @@ flowchart LR
 
 ---
 
-## 5. Governança de Git e Aprendizado Contínuo
+## 5. Portfólio Sempre em Dia
+
+Toda alteração no `crossover` (projeto novo, renomeado, concluído ou removido) só está pronta quando a vitrine também está:
+
+1. Atualize `docs/diagramas/mapa-areas.json` e rode `python3 docs/diagramas/gerar_mapa.py`.
+2. Rode `python3 docs/diagramas/gerar_mapa.py --checar`. O resultado precisa ser "Mapa de áreas em dia".
+3. Confira a tabela de projetos do README da raiz e a árvore de pastas deste arquivo.
+4. Busque o nome do projeto no repositório e corrija textos, imagens e links que ficaram desatualizados em outras pastas.
+5. Liste no pedido de aprovação o que foi conferido e o que mudou.
+
+---
+
+## 6. Governança de Git e Aprendizado Contínuo
 
 - **Sem commit ou push automático:** agentes preparam e validam os arquivos em rascunho local. Comandos `git commit`, `git push` e abertura/merge de PR só ocorrem após autorização expressa da Letícia, sempre em branch dedicada.
 - **Memória compartilhada entre IAs:** este repositório conversa com o ecossistema da conta `letsprown-code` — especialmente o **Time do Jobs** (`orquestradores/jobs`), o PO Learning Journal (privado) e o [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) — para que boas práticas de Produto, QA, Dados e Technical Writing evoluam juntas em qualquer ferramenta de IA.
