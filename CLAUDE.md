@@ -49,6 +49,8 @@ O README da raiz é a vitrine do portfólio. Toda mudança no `crossover` passa 
 
 Não edite à mão o trecho entre `<!-- mapa-areas:inicio -->` e `<!-- mapa-areas:fim -->` no README: ele é gerado pelo script.
 
+O item 2 também roda sozinho no GitHub: a automação [`Mapa de áreas em dia`](.github/workflows/mapa-areas.yml) confere todo Pull Request e todo envio para a `main`. Se ela falhar, o Pull Request mostra o erro e o que rodar para corrigir.
+
 ---
 
 ## 5. Fluxo Git e Aprovação da Letícia

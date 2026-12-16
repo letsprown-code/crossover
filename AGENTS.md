@@ -13,6 +13,7 @@ crossover/
 ├── README.md                                  # Vitrine geral do portfólio multi-tema
 ├── AGENTS.md                                  # Governança universal para qualquer IA (este arquivo)
 ├── CLAUDE.md                                  # Atalho de contexto para sessões no Claude
+├── .github/workflows/mapa-areas.yml           # Automação que confere o mapa de áreas em todo PR
 ├── docs/diagramas/                            # Mapa de áreas do README (JSON + script que gera o SVG)
 ├── bytebank-documentacao-caixinhas/          # Case: tipos de documentação (Bytebank fictícia)
 ├── bytebank-documentacao-ddlc/               # Case: documentação do zero com DDLC (Bytebank fictícia)
