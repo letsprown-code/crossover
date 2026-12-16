@@ -39,7 +39,7 @@ Projetos maiores ou diários contínuos de estudo contam com repositórios públ
 
 | Repositório | Foco principal | O que você encontra lá |
 | :--- | :--- | :--- |
-| [SpecGuard — Análise de Requisitos com IA](https://github.com/letsprown-code/specguard) | Arquitetura de IA · Requisitos · LGPD | Sistema especialista em Python + Claude API com JSON Schema/Pydantic que avalia especificações, aponta riscos de negócio e conformidade LGPD e gera cards Jira |
+| [SpecGuard — Revisão de requisitos com IA](https://github.com/letsprown-code/specguard) | IA First · Requisitos · LGPD | Skill que roda em qualquer IA (formato aberto Agent Skills ou arquivo único de instruções) e revisa a spec antes do time: compara com as regras de negócio da empresa, dá nota em 6 dimensões e prontidão em 10 itens, avisa sobre LGPD e segurança com fonte oficial, mapeia riscos e gera cards do Jira só de spec aprovada. Nunca inventa dado: o que falta volta como `[preencher]`. Versão 2, de dezembro de 2026 (a v1, de maio, era um app em Python com a API do Claude) |
 | [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) | Copilot Studio · RAG · BDD | Agente de IA que responde dúvidas sobre regras de negócio sem inventar informações, revisa critérios de aceite em Dado/Quando/Então e registra pendências no SharePoint via Power Automate |
 | [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) | Garantia de Qualidade · Crowdtesting | Diário prático de testes exploratórios, funcionais, segurança de dados (PII), severidade de bugs e relatórios de defeitos (Test IO, uTest Academy e Crowdtest) |
 
