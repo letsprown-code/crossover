@@ -29,6 +29,8 @@ flowchart LR
 | [Documentações da Bytebank: Caixinhas](bytebank-documentacao-caixinhas/README.md) | Technical Writing · Banco digital fictício | Um arquivo por tipo de documentação: documentação funcional, tutorial, guia *how-to*, FAQ, plano de documentação, *troubleshooting* e *release notes* | ✅ Concluído |
 | [Documentação da Bytebank com DDLC](bytebank-documentacao-ddlc/README.md) | Technical Writing · DDLC | As 6 etapas do **DDLC** (*Documentation Development Life Cycle*): planejamento, estrutura, escrita e revisão, publicação e comunicação, métricas, mais a documentação publicada | ✅ Concluído |
 | [ia.post: produzir, aprovar e agendar posts](ia-post/README.md) | Produto SaaS · Instagram e LinkedIn | Regras de negócio com código (`RN-001`), requisitos com **BDD** (*Behavior-Driven Development*, critérios em Dado/Quando/Então), arquitetura C4 no Cloudflare com **ADRs** (*Architecture Decision Records*), design de produto e protótipos navegáveis | 🚧 Em andamento |
+| [Do pedido ao card: requisitos para agentes de código](do-pedido-ao-card/README.md) | Turismo · Remarcação de passagem | Conversa com o negócio, regras de negócio com código (`RN-001`), épico quebrado em cards para agente de código com **BDD** e subtarefas, revisão com o SpecGuard, implementação pelo Claude Code e conferência da entrega | 🚧 Em andamento |
+| [SpecGuard: revisão de requisitos com IA](specguard/README.md) | IA First · Requisitos · LGPD | Skill que roda em qualquer IA e revisa a spec antes do time: compara com as regras de negócio da empresa, dá nota em 6 dimensões e prontidão em 10 itens, avisa sobre LGPD e segurança com fonte oficial e mapeia riscos. Nunca inventa dado: o que falta volta como `[preencher]`. Testado em 6 casos fictícios (98% das checagens). Versão 2, de dezembro de 2026; a v1, de maio, era um app em Python | ✅ Versão pública (a ferramenta completa fica em repositório privado) |
 
 ---
 
@@ -38,7 +40,6 @@ Projetos maiores ou diários contínuos de estudo contam com repositórios públ
 
 | Repositório | Foco principal | O que você encontra lá |
 | :--- | :--- | :--- |
-| [SpecGuard — Análise de Requisitos com IA](https://github.com/letsprown-code/specguard) | Arquitetura de IA · Requisitos · LGPD | Sistema especialista em Python + Claude API com JSON Schema/Pydantic que avalia especificações, aponta riscos de negócio e conformidade LGPD e gera cards Jira |
 | [Assistente de Requisitos](https://github.com/letsprown-code/assistente-de-requisitos) | Copilot Studio · RAG · BDD | Agente de IA que responde dúvidas sobre regras de negócio sem inventar informações, revisa critérios de aceite em Dado/Quando/Então e registra pendências no SharePoint via Power Automate |
 | [QA Learning Journal](https://github.com/letsprown-code/qa-learning-journal) | Garantia de Qualidade · Crowdtesting | Diário prático de testes exploratórios, funcionais, segurança de dados (PII), severidade de bugs e relatórios de defeitos (Test IO, uTest Academy e Crowdtest) |
 
