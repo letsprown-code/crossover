@@ -55,6 +55,18 @@ def conferir():
 
 
 # ---------------------------------------------------------------- desenho
+def resumo():
+    """Números contados do JSON (nada digitado à mão): projetos, áreas e situação."""
+    sit = [pj['situacao'] for pj in PROJ.values() if not pj.get('externo')]
+    areas = sum(1 for a in AREAS if not a.get('hipotese'))
+    partes = [f'{len(PROJ)} projetos em {areas} áreas']
+    concl = sum(s in ('Concluído', 'Versão pública') for s in sit)
+    andam = sum(s == 'Em andamento' for s in sit)
+    if concl: partes.append(f'{concl} concluídos')
+    if andam: partes.append(f'{andam} em andamento')
+    return ' · '.join(partes)
+
+
 def desenhar():
     n = len(AREAS)
     W, M, G = 1240, 36, 22
@@ -90,7 +102,7 @@ def desenhar():
                rotulo2=v[1] if len(v) > 1 else None)
 
     ig = d_json['integracao']
-    d.caixa(M, yh, W - 2 * M, hh, ig['titulo'], ig['etiqueta'], [' · '.join(ig['linhas'])], 'sistema')
+    d.caixa(M, yh, W - 2 * M, hh, ig['titulo'], ig['etiqueta'], [' · '.join(ig['linhas'] + [resumo()])], 'sistema')
     rs = d_json['resultado']
     rw = 440
     d.seta([(W / 2, yh + hh), (W / 2, yr)], rs['verbo'], W / 2 + 10, yh + hh + 39, 'start')
@@ -98,13 +110,15 @@ def desenhar():
 
     # legenda própria do mapa de conceitos
     itens = [(P['container'], 'Área de atuação', False), (P['sistema'], 'Integração (foco)', False),
-             (P['externo'], 'Resultado', False), (P['hipotese'], 'Hipótese [validar]', True)]
+             (P['externo'], 'Resultado', False)]
+    if any(a.get('hipotese') for a in AREAS):
+        itens.append((P['hipotese'], 'Hipótese [validar]', True))
     for i, ((f, b, _), nome, tr) in enumerate(itens):
         xx = M + i * 190
         da = ' stroke-dasharray="4 3"' if tr else ''
         d.bruto(f'<rect x="{xx}" y="{yl}" width="16" height="16" rx="4" fill="{f}" stroke="{b}" stroke-width="1.5"{da}/>'
                 f'<text x="{xx+24}" y="{yl+13}" font-size="12.5" fill="{P["suave"]}">{nome}</text>')
-    d.bruto(f'<text x="{M}" y="{yl+44}" font-size="11.5" fill="{P["suave"]}">Seta: o que a área faz pela integração. '
+    d.bruto(f'<text x="{M}" y="{yl+44}" font-size="11.5" fill="{P["suave"]}">Mapa de conceitos. Seta: o que a área entrega na integração. '
             f'↗ = repositório próprio. Gerado de docs/diagramas/mapa-areas.json.</text>')
     return d
 
@@ -115,13 +129,13 @@ def bloco_readme():
           f'![Mapa de conceitos: {len(AREAS)} áreas de atuação se cruzam na {d_json["integracao"]["titulo"].lower()}, que {d_json["resultado"]["verbo"]} {d_json["resultado"]["titulo"].lower()}. A tabela abaixo descreve o mapa em palavras.](docs/diagramas/mapa-areas.svg)', '',
           '> **Versão interativa:** a [página do mapa de áreas (`docs/diagramas/index.html`)](docs/diagramas/index.html) tem destaque ao passar o mouse, zoom e download do SVG. No GitHub ela aparece como código: baixe o arquivo e abra no navegador.', '',
           '**O mapa em palavras:**', '',
-          '| Área | Temas | O que faz pela integração | Projetos que demonstram |',
+          '| Área | Temas | O que entrega | Projetos que demonstram |',
           '| :--- | :--- | :--- | :--- |']
     for a in AREAS:
         projs = ', '.join(f'[{PROJ[p]["nome"].replace(" ↗", "")}]({PROJ[p]["link"]})' for p in a['projetos']) or 'Nenhum ainda'
         ls.append(f'| {a["titulo"]} | {a["temas"]} | {" ".join(a["verbo"])} | {projs} |')
     ig, rs = d_json['integracao'], d_json['resultado']
-    ls += ['', f'Todas as áreas se cruzam na **{ig["titulo"].lower()}**, que {rs["verbo"]} **{rs["titulo"].lower()}**.', '', FIM]
+    ls += ['', f'Todas as áreas se cruzam na **{ig["titulo"].lower()}**, que {rs["verbo"]} **{rs["titulo"].lower()}**. Hoje são {resumo()}.', '', FIM]
     return '\n'.join(ls)
 
 
