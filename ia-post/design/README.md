@@ -1,7 +1,7 @@
 # ia.post · Design
 
 Autoria: Letícia Santana, com apoio de IA · Data: 10/12/2026
-Protótipos navegáveis, com dados de exemplo: [Produção](prototipo-producao.html) e [Aprovação](prototipo-aprovacao.html). Para ver, baixe o arquivo e abra no navegador.
+Protótipos navegáveis, com dados de exemplo, abertos direto no navegador: [protótipo de Produção](https://letsprown-code.github.io/crossover/ia-post/design/prototipo-producao.html) e [protótipo de Aprovação](https://letsprown-code.github.io/crossover/ia-post/design/prototipo-aprovacao.html).
 
 ## Princípios
 

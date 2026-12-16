@@ -41,7 +41,7 @@ O atendimento gasta tempo com remarcações simples e erra cálculos de taxa e d
 | [Diagrama C4 Nível 1 (Contexto)](diagramas/n1-contexto.svg) | Quem usa a remarcação e com quem ela conversa |
 | [Fluxo da remarcação em raias](diagramas/fluxo-remarcacao.svg) | Os gatilhos e os caminhos da voluntária e da involuntária |
 
-A [página interativa dos diagramas](diagramas/index.html) permite destacar cada caixa, ampliar e baixar os SVGs.
+A [página interativa dos diagramas, aberta no navegador](https://letsprown-code.github.io/crossover/do-pedido-ao-card/diagramas/) permite destacar cada caixa, ampliar e baixar os SVGs.
 
 ## Como foi feito
 

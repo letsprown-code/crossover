@@ -7,7 +7,7 @@ Versão: 1 · Data: 12/12/2026 · Diagramas no modelo C4 ([c4model.com](https://
 > **Para quem chega agora.** Esta página explica de que partes o ia.post é feito, como elas conversam e por que cada escolha foi feita. O motivo de cada escolha está nas [decisões técnicas (ADRs)](../decisoes/README.md#decisões-técnicas-adrs).
 > O que ainda não foi confirmado está com borda tracejada nos diagramas e marcado **[validar]** no texto.
 
-Página interativa com os três diagramas (ampliar, baixar SVG): [index.html](index.html). Para ver, baixe o arquivo e abra no navegador.
+Página interativa com os três diagramas (ampliar, baixar SVG), aberta direto no navegador: [diagramas interativos do ia.post](https://letsprown-code.github.io/crossover/ia-post/arquitetura/).
 
 ## Resumo em uma frase
 

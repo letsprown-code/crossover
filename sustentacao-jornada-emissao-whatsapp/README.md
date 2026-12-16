@@ -152,7 +152,7 @@ O painel abaixo é gerado automaticamente a partir de [`base-incidentes-emissao.
 1. **No SQL Server (SSMS, Azure Data Studio ou Docker `mcr.microsoft.com/mssql/server`):**
    - Execute o script [`03-dados-e-indicadores/queries-sql-server.sql`](03-dados-e-indicadores/queries-sql-server.sql) (que já traz o `CREATE TABLE` com `CHECK CONSTRAINTS`, o `BULK INSERT` do CSV e as 5 consultas operacionais comentadas).
 2. **No Navegador / GitHub Pages (sem precisar instalar Power BI):**
-   - Abra [`03-dados-e-indicadores/painel-interativo.html`](03-dados-e-indicadores/painel-interativo.html) em qualquer navegador para filtrar dinamicamente os 30 chamados; se alterar o CSV, rode `python3 03-dados-e-indicadores/gerar_painel_bi.py` para atualizar o `.svg` e o `.html`.
+   - Abra o [painel interativo de indicadores no navegador](https://letsprown-code.github.io/crossover/sustentacao-jornada-emissao-whatsapp/03-dados-e-indicadores/painel-interativo.html) para filtrar dinamicamente os 30 chamados; se alterar o CSV, rode `python3 03-dados-e-indicadores/gerar_painel_bi.py` para atualizar o `.svg` e o `.html`.
    - Caso queira conectar no Power BI Desktop (Windows), o modelo Star Schema e as medidas DAX seguem documentados em [`03-dados-e-indicadores/painel-indicadores-powerbi.md`](03-dados-e-indicadores/painel-indicadores-powerbi.md).
 
 ---
