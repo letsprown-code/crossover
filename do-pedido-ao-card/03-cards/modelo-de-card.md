@@ -53,7 +53,7 @@ A subtarefa [Conferência] troca "O que fazer" pelos passos de conferência dos 
 
 | Recurso do Jira | Uso neste projeto |
 |---|---|
-| Épico como pai | Todas as histórias ficam dentro do épico "Remarcação pelo autosserviço" |
+| Épico como pai | Todas as histórias ficam dentro do épico "Sistema de Remarcação de Passagens" |
 | Subtarefa como filha | Cada frente tem situação e responsável próprios |
 | Vínculo "is blocked by" | O "Bloqueado por" vira vínculo de verdade entre as histórias, e não só texto |
 | Vínculos no quadro | O quadro mostra as dependências em cada card |

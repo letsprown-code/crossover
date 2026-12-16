@@ -2,7 +2,7 @@
 
 > 📌 **Transparência:** cenário, empresa e datas simulados.
 
-## Épico: Remarcação pelo autosserviço
+## Épico: Sistema de Remarcação de Passagens
 
 **Resultado esperado:** o cliente da Viagens Ipê remarca sozinho os casos simples, vendo o valor antes de confirmar. Quando a companhia altera ou cancela o voo, ele escolhe o voo novo sem custo. Os casos que precisam de uma pessoa chegam ao atendimento com o motivo. Fontes: [conversa com o negócio](../01-negocio/conversa-com-o-negocio.md) e [regras de negócio](../02-regras/regras-de-negocio.md).
 

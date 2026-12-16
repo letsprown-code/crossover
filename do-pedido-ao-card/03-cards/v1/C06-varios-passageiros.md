@@ -2,7 +2,7 @@
 
 | Versão | Dona | Situação | Bloqueado por | SpecGuard |
 |---|---|---|---|---|
-| v1 | Letícia Santana (Analista de Requisitos) | Rascunho para aprovação | C05, C02 | Pronta · 99 · 10 de 10 (rodada 2) |
+| v1 | Letícia Santana (Analista de Requisitos) | Rascunho para aprovação | C05, C02 | Pronta · 100 · 10 de 10 (rodada 3) |
 
 > 📌 Cenário, empresa, pessoas e datas **simulados**.
 

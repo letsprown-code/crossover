@@ -45,18 +45,18 @@ A [página interativa dos diagramas](diagramas/index.html) permite destacar cada
 
 ## Como foi feito
 
-Requisitos, cards e conferência pela **Letícia Santana**, com apoio de agentes de IA sob revisão humana. Os cards também ficam no Jira, com épico, histórias, subtarefas e vínculos de dependência.
+Requisitos, cards e conferência pela **Letícia Santana**, com apoio de agentes de IA sob revisão humana. Os cards também ficam no Jira, no espaço "Sistema de Remarcação de Passagens" (chave DPC), com épico, histórias, subtarefas e vínculos de dependência.
 
 ### Onde entra o SpecGuard
 
-O **SpecGuard** é a skill de revisão de requisitos criada pela Letícia (versão 2, de dezembro de 2026, que roda em qualquer IA). Ele compara cada card com as regras de negócio, dá nota, conta a prontidão e aponta o que falta, sem inventar dado. Aqui ele foi usado como ferramenta: cada card passou por duas rodadas antes de ir para o Jira.
+O **SpecGuard** é a skill de revisão de requisitos criada pela Letícia (versão 2, de dezembro de 2026, que roda em qualquer IA). Ele compara cada card com as regras de negócio, dá nota, conta a prontidão e aponta o que falta, sem inventar dado. Aqui ele foi usado como ferramenta: cada card passou por duas rodadas antes de ir para o Jira, e o C06 por uma terceira, depois de uma correção nas regras.
 
 | | SpecGuard | Este case |
 |---|---|---|
 | O que é | A ferramenta que revisa a spec antes do time | O processo inteiro, do pedido à entrega do agente |
 | Onde atua | Etapa 4: antes de o card chegar ao agente | Etapas 1 a 7 |
-| O que mostrou aqui | Na rodada 1, faltavam dona, requisitos não funcionais com número, mensagens de erro e cenários de erro e borda | Os cards corrigidos chegaram ao agente com nota 99 ou 100 |
+| O que mostrou aqui | Na rodada 1, faltavam dona, requisitos não funcionais com número, mensagens de erro e cenários de erro e borda | Os cards corrigidos chegaram ao agente com nota 100 |
 
-As saídas completas das duas rodadas estão em [04-specguard](04-specguard/README.md).
+As saídas completas das rodadas estão em [04-specguard](04-specguard/README.md).
 
 > 💡 **Nota de estudo:** um card para agente é lido ao pé da letra. O que o card não diz, o agente decide sozinho. Por isso o modelo deste case tem "Fora do escopo", "Dados de teste" e "Como conferir" em todo card.

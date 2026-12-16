@@ -49,4 +49,10 @@ Cada card passou pelo **SpecGuard**, a skill de revisão de requisitos criada pe
 | [C07](rodada-2/C07.md) | 100 | 10 de 10 | Pronta | — |
 | [C08](rodada-2/C08.md) | 100 | 10 de 10 | Pronta | — |
 
+## Rodada 3 · só o C06, depois das regras 0.5 (16/12/2026)
+
+| Card | Nota | Prontidão | Veredito | Observação |
+|---|---|---|---|---|
+| [C06](rodada-3/C06.md) | 100 | 10 de 10 | Pronta | O MÉDIO da rodada 2 foi resolvido: a RN-020 agora inclui a RN-032 |
+
 Os riscos da rodada 1 continuam listados em cada saída, como **Aceito** (com quem decidiu e quando) ou **Tratado** (com o requisito que trata). "Pronta para o time" é o veredito do SpecGuard; a aprovação do card é da dona da história.

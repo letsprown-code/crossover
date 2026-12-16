@@ -8,7 +8,7 @@
 
 ## Contexto
 
-Hoje o cliente da Viagens Ipê chama o chat para descobrir se pode remarcar, e muitas vezes ouve que não pode. Este é o primeiro card do épico "Remarcação pelo autosserviço": ele cria a área "Minhas viagens" do protótipo e diz, para cada pedido, se a remarcação pelo autosserviço é possível. Fontes: [conversa com o negócio](../../01-negocio/conversa-com-o-negocio.md), [regras de negócio](../../02-regras/regras-de-negocio.md) e [dados de teste](../dados-de-teste.md).
+Hoje o cliente da Viagens Ipê chama o chat para descobrir se pode remarcar, e muitas vezes ouve que não pode. Este é o primeiro card do épico "Sistema de Remarcação de Passagens": ele cria a área "Minhas viagens" do protótipo e diz, para cada pedido, se a remarcação pelo autosserviço é possível. Fontes: [conversa com o negócio](../../01-negocio/conversa-com-o-negocio.md), [regras de negócio](../../02-regras/regras-de-negocio.md) e [dados de teste](../dados-de-teste.md).
 
 ## Objetivo
 
