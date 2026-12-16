@@ -65,7 +65,7 @@ Funcionalidade: Ver se o pedido pode ser remarcado
     E mostra "Sua tarifa não permite remarcação"
 
   Cenário: Voo alterado pela companhia
-    Dado o pedido FGH678, Alterado pela companhia, tarifa Clássica, embarque em 30/01/2027 às 16:00
+    Dado o pedido FGH678, Alterado pela companhia, tarifa Clássica, voo atual JC 1005 com embarque em 30/01/2027 às 21:00
     Então o pedido FGH678 não mostra o botão "Remarcar"
     E mostra "Seu voo foi alterado pela companhia."
     E mostra o botão "Ver opções"
