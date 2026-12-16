@@ -127,7 +127,7 @@ def desenhar():
 def bloco_readme():
     ls = [INICIO, '',
           f'![Mapa de conceitos: {len(AREAS)} áreas de atuação se cruzam na {d_json["integracao"]["titulo"].lower()}, que {d_json["resultado"]["verbo"]} {d_json["resultado"]["titulo"].lower()}. A tabela abaixo descreve o mapa em palavras.](docs/diagramas/mapa-areas.svg)', '',
-          '> **Versão interativa:** a [página do mapa de áreas (`docs/diagramas/index.html`)](docs/diagramas/index.html) tem destaque ao passar o mouse, zoom e download do SVG. No GitHub ela aparece como código: baixe o arquivo e abra no navegador.', '',
+          '> **Versão interativa:** a [página do mapa de áreas, aberta no navegador](https://letsprown-code.github.io/crossover/docs/diagramas/) tem destaque ao passar o mouse, zoom e download do SVG.', '',
           '**O mapa em palavras:**', '',
           '| Área | Temas | O que entrega | Projetos que demonstram |',
           '| :--- | :--- | :--- | :--- |']

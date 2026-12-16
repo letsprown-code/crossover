@@ -1,0 +1,25 @@
+# Confere se o mapa de áreas da vitrine está em dia.
+# Roda em todo Pull Request e em todo envio para a main.
+# Falha quando há projeto fora do mapa, link quebrado ou SVG/README desatualizado.
+# Para corrigir: edite docs/diagramas/mapa-areas.json e rode python3 docs/diagramas/gerar_mapa.py
+name: Mapa de áreas em dia
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Conferir mapa de áreas
+        run: python3 docs/diagramas/gerar_mapa.py --checar

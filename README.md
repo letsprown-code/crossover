@@ -12,7 +12,7 @@ Este repositório reúne estudos de caso e projetos práticos onde minhas áreas
 
 ![Mapa de conceitos: 4 áreas de atuação se cruzam na visão ponta a ponta, que entrega jornadas confiáveis, mensuráveis e acessíveis. A tabela abaixo descreve o mapa em palavras.](docs/diagramas/mapa-areas.svg)
 
-> **Versão interativa:** a [página do mapa de áreas (`docs/diagramas/index.html`)](docs/diagramas/index.html) tem destaque ao passar o mouse, zoom e download do SVG. No GitHub ela aparece como código: baixe o arquivo e abra no navegador.
+> **Versão interativa:** a [página do mapa de áreas, aberta no navegador](https://letsprown-code.github.io/crossover/docs/diagramas/) tem destaque ao passar o mouse, zoom e download do SVG.
 
 **O mapa em palavras:**
 
