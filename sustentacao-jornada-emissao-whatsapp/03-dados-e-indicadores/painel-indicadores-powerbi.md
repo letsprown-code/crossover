@@ -11,7 +11,7 @@ Este documento especifica a modelagem dimensional (Star Schema), o catálogo de 
 
 Para permitir consulta visual imediata no GitHub e em qualquer sistema operacional (inclusive macOS, sem depender do instalador do Power BI Desktop), o script [`gerar_painel_bi.py`](gerar_painel_bi.py) lê [`base-incidentes-emissao.csv`](base-incidentes-emissao.csv) e gera automaticamente:
 - **Prévia vetorial abaixo (`imagens/painel-resumo-bi.svg`):** renderizada nativamente pelo GitHub;
-- **[Painel Interativo com Filtros (`painel-interativo.html`)](painel-interativo.html):** dashboard web autônomo com filtros clicáveis por `severidade`, `etapa_falha`, `codigo_erro_api` e `time_responsavel` (pronto para abrir no navegador ou via GitHub Pages).
+- **[Painel Interativo com Filtros, aberto no navegador](https://letsprown-code.github.io/crossover/sustentacao-jornada-emissao-whatsapp/03-dados-e-indicadores/painel-interativo.html):** dashboard web autônomo com filtros clicáveis por `severidade`, `etapa_falha`, `codigo_erro_api` e `time_responsavel`. O código está em [`painel-interativo.html`](painel-interativo.html).
 
 ![Painel Executivo e Operacional — Sustentação WhatsApp](imagens/painel-resumo-bi.svg)
 

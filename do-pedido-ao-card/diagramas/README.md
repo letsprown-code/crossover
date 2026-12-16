@@ -2,7 +2,7 @@
 
 > 📌 **Transparência:** a Viagens Ipê é uma agência fictícia. Cenário e dados simulados.
 
-Abra a [página interativa dos diagramas (`index.html`)](index.html) para destacar cada caixa, ampliar e baixar os SVGs. Os diagramas são gerados por [`ferramentas/diagramas.py`](../ferramentas/diagramas.py).
+Abra a [página interativa dos diagramas no navegador](https://letsprown-code.github.io/crossover/do-pedido-ao-card/diagramas/) para destacar cada caixa, ampliar e baixar os SVGs. Os diagramas são gerados por [`ferramentas/diagramas.py`](../ferramentas/diagramas.py).
 
 | Diagrama | Arquivo |
 |---|---|
